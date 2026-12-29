@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bosque: #3d483e;
+  --color-bosque-osc: #2f3930;
+  --color-salvia: #b8c0b4;
+  --color-salvia-claro: #e9ede6;
+  --color-crema: #f6f7f4;
+  --color-borde: #e5e8e2;
+  --color-carbon: #1f2620;
+  --color-tenue: #5c675d;
+  --color-rojo: #a3352b;
+  --color-rojo-claro: #fbeae7;
+  --color-ambar: #875200;
+  --color-ambar-claro: #fdf1d8;
+  --color-verde: #2f6a43;
+  --color-verde-claro: #e4f1e7;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display Variable", Georgia, serif;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-crema text-carbon font-sans antialiased; }
+  h1, h2 { @apply font-serif; text-wrap: balance; }
+  button:not(:disabled), select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-bosque); outline-offset: 2px; }
+  dialog::backdrop { background: rgb(31 38 32 / 0.5); }
+  body:has(dialog[open]) { overflow: hidden; }
+}
+
+@layer components {
+  .tarjeta { @apply rounded-2xl border border-borde bg-white; }
+  /* 16px evita que iOS haga zoom al enfocar */
+  .campo { @apply h-12 w-full rounded-xl border border-salvia bg-white px-3.5 text-base text-carbon placeholder:text-tenue/80 focus:border-bosque focus:outline-2 focus:outline-offset-0 focus:outline-bosque/25; }
+  .btn, .btn-1, .btn-2, .btn-rojo { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors disabled:opacity-50; }
+  .btn-1 { @apply bg-bosque text-white hover:bg-bosque-osc; }
+  .btn-2 { @apply border border-salvia bg-white text-bosque hover:bg-salvia-claro; }
+  .btn-rojo { @apply bg-rojo text-white hover:bg-rojo/90; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
